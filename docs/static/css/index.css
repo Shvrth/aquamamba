@@ -1,0 +1,428 @@
+/* Base typography & Nerfies / VGG-T styling */
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background-color: #ffffff;
+  color: #4a4a4a;
+}
+
+.footer .icon-link {
+  font-size: 25px;
+  color: #000;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+.hero:first-of-type .hero-body {
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 2.5rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.hero.teaser {
+  margin-top: -0.75rem;
+  padding-top: 0;
+}
+
+.publication-title {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-banner {
+  max-height: parent;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+  color: #555;
+  width: fit-content;
+  font-weight: bold;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-links {
+  margin-top: 0.25rem;
+}
+
+/* Prevent flex column horizontal overflow on narrower screens */
+.column.is-full-width {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Hero Teaser Caption */
+.hero.teaser .model-viewer-container {
+  margin-top: 0;
+}
+
+.teaser-caption {
+  max-width: 85%;
+  margin: 0.5rem auto 0;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+  line-height: 1.5;
+}
+
+/* Architecture Image (matching VGG-T #architecture-img) */
+#architecture-img {
+  width: 90%;
+  margin: 0 auto;
+  display: block;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Qualitative Visualization Single Interactive Viewer (matching VGG-T .model-viewer-container) */
+.model-viewer-container {
+  width: 100%;
+  max-width: 640px;
+  height: 500px;
+  margin: 1.25rem auto 0;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  background-color: #f5f5f5;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Before/After Interactive Comparison Slider */
+.ba-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.ba-slider img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  display: block;
+}
+
+.ba-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 50% 0 0);
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(38, 70, 126, 0.9);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+}
+
+/* Comparison Badge Labels (exact VGG-T .model-label styling) */
+.model-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background-color: rgba(38, 70, 126, 0.8);
+  color: #ffffff;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: none;
+  line-height: 1.3;
+}
+
+.model-label.is-right {
+  left: auto;
+  right: 12px;
+}
+
+select.dropdown.model-label {
+  cursor: pointer;
+  padding: 5px 10px;
+  outline: none;
+}
+
+select.dropdown.model-label option {
+  background-color: #26467e;
+  color: #ffffff;
+}
+
+/* 3-Column Qualitative Comparison (exact VGG-T .model-container & .model-wrapper-comparison) */
+.model-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: 1.25rem;
+}
+
+.model-wrapper-comparison {
+  position: relative;
+  min-width: 31%;
+  flex: 1;
+  aspect-ratio: 1;
+  background-color: #f5f5f5;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.model-wrapper-comparison img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Thumbnail Strip (exact VGG-T .thumbnail-container & .thumbnail-selected) */
+.thumbnail-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 20px 12px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.thumbnail-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.thumbnail-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.thumbnail-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.thumbnail-item {
+  height: 110px;
+  width: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 4px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.thumbnail-item:hover {
+  border-color: #43a3f6;
+  transform: scale(1.12);
+}
+
+.thumbnail-selected {
+  border: 5px solid #79b4f2 !important;
+  box-shadow: 0 0 10px rgba(121, 180, 242, 0.6);
+  transform: scale(1.12);
+}
+
+/* Quantitative Results Table (clean Bulma light theme + paper highlight colors) */
+.results-table-wrapper {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.70rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.results-table th,
+.results-table td {
+  padding: 6px 3.5px;
+  border-bottom: 1px solid #ebebeb;
+  vertical-align: middle;
+}
+
+.results-table thead th {
+  background-color: #f5f5f5;
+  color: #363636;
+  font-weight: 700;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.results-table tbody td:first-child,
+.results-table thead th:first-child {
+  text-align: left;
+  padding-left: 8px;
+  font-weight: 600;
+}
+
+.results-table tbody tr:last-child td {
+  border-bottom: none;
+  border-top: 2px solid #d0d0d0;
+}
+
+.results-table .group-sep {
+  border-left: 1px solid #e0e0e0;
+}
+
+.best-cell {
+  background-color: #f1bfbf;
+  font-weight: 700;
+  color: #222222;
+}
+
+.second-cell {
+  background-color: #f2d8b3;
+  font-weight: 700;
+  color: #222222;
+}
+
+.table-legend {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #555555;
+  text-align: center;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+/* BibTeX block */
+#BibTeX pre {
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  position: relative;
+}
+
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.copy-bibtex-btn {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.85rem;
+}
+
+/* Footer */
+.footer {
+  background-color: #f5f5f5;
+  padding: 2.5rem 1.5rem;
+}
+
+/* Responsive Breakpoints (matching VGG-T @media (max-width: 768px)) */
+@media (max-width: 768px) {
+  .hero.teaser {
+    margin-top: -0.5rem;
+  }
+
+  .teaser-caption {
+    max-width: 100%;
+  }
+
+  #architecture-img {
+    width: 100%;
+  }
+
+  .model-viewer-container {
+    height: 320px;
+  }
+
+  .model-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .model-wrapper-comparison {
+    min-width: 100%;
+  }
+
+  .thumbnail-container {
+    justify-content: flex-start;
+  }
+
+  .thumbnail-item {
+    height: 88px;
+    width: 88px;
+  }
+}

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="AquaMamba: Physics-Guided Residual Learning for Underwater Image Enhancement.">
+  <meta name="keywords" content="AquaMamba, Underwater Image Enhancement, State Space Models, Mamba, Physics-Guided, Residual Learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaMamba: Physics-Guided Residual Learning for Underwater Image Enhancement</title>
+
+  <!-- Google Fonts (matching vgg-t.github.io) -->
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <!-- Bulma, FontAwesome & Academicons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-4 publication-title" style="font-size: 2rem;">
+              AquaMamba: Physics-Guided Residual Learning for Underwater Image Enhancement
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://shvrth.github.io/" target="_blank" rel="noopener noreferrer">Shivarth Rai</a>,
+              </span>
+              <span class="author-block">
+                <a href="https://tejeswar04.github.io/" target="_blank" rel="noopener noreferrer">Tejeswar Pokuri</a>
+              </span>
+            </div>
+
+            <div class="column has-text-centered" style="padding-top: 0.5rem; padding-bottom: 0;">
+              <div class="publication-links">
+                <!-- Paper Link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.26991" target="_blank" rel="noopener noreferrer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <!-- Code Link -->
+                <span class="link-block">
+                  <a href="https://github.com/Shvrth/aquamamba/tree/main" target="_blank" rel="noopener noreferrer"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <!-- BibTeX Link -->
+                <span class="link-block">
+                  <a href="#BibTeX"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-quote-right"></i>
+                    </span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Teaser -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="model-viewer-container">
+          <div class="ba-slider" id="baSlider">
+            <img id="baAfterImg" src="./static/images/comparisons/Aqua_Mamba/133_img_.png" alt="AquaMamba enhanced output">
+            <div class="ba-overlay" id="baOverlay">
+              <img id="baBeforeImg" src="./static/images/comparisons/input/133_img_.png" alt="Degraded underwater input">
+            </div>
+            <div class="ba-handle" id="baHandle">
+              <div class="ba-knob">
+                <i class="fas fa-arrows-alt-h"></i>
+              </div>
+            </div>
+            <div class="model-label">Degraded Input</div>
+            <div class="model-label is-right">AquaMamba (Ours)</div>
+          </div>
+        </div>
+
+        <div class="thumbnail-container" id="thumbnail-qualitative">
+          <img class="thumbnail-item thumbnail-selected" data-scene="133_img_.png"
+               src="./static/images/comparisons/Aqua_Mamba/133_img_.png" alt="Scene 1 thumbnail">
+          <img class="thumbnail-item" data-scene="560_img_.png"
+               src="./static/images/comparisons/Aqua_Mamba/560_img_.png" alt="Scene 2 thumbnail">
+          <img class="thumbnail-item" data-scene="573_img_.png"
+               src="./static/images/comparisons/Aqua_Mamba/573_img_.png" alt="Scene 3 thumbnail">
+          <img class="thumbnail-item" data-scene="10945.png"
+               src="./static/images/comparisons/Aqua_Mamba/10945.png" alt="Scene 4 thumbnail">
+        </div>
+
+        <h2 class="subtitle has-text-centered teaser-caption">
+          <strong>AquaMamba</strong> reframes underwater image enhancement as physics-guided residual learning,
+          recovering sharp structural boundaries and natural colors at just <strong>6.23 GFLOPs</strong> and
+          <strong>sub-35ms</strong> inference latency.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+
+          <!-- Abstract -->
+          <h2 class="title is-4" style="font-weight: 700;">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Underwater imagery suffers from severe degradation, including color distortion, low contrast, and
+              blurred details. While recent State Space Models (SSMs) offer linear complexity and global receptive
+              fields for image enhancement, they struggle in aquatic environments due to a lack of physical grounding
+              and the spatial continuity problem, where continuous 1D scanning blurs sharp boundaries. In this paper,
+              we propose <strong>AquaMamba</strong>, a novel architecture that reframes underwater restoration as
+              physics-guided residual learning. To preserve structural integrity during continuous scanning, we
+              introduce the <strong>Learnable Edge-Conditioned State Space (LECSS)</strong> block. By injecting
+              structural priors into the discretization step, LECSS anisotropically resets the hidden state at
+              physical object boundaries, preventing feature smearing across sharp depth discontinuities. Furthermore,
+              our <strong>Latent Residual Estimation Block (LREB)</strong> provides physics-guided degradation residual
+              estimation in latent space. To adaptively condition feature maps to the specific underwater scene, the
+              <strong>Dynamic Feature Modulation (DFM)</strong> module leverages a hyper-network to translate
+              environmental priors into dynamic scale and shift parameters. Extensive experiments demonstrate that
+              AquaMamba achieves state-of-the-art restoration across multiple benchmark datasets while requiring just
+              6.23 GFLOPs and achieving sub-35ms inference latency.
+            </p>
+          </div>
+
+          <br>
+
+          <!-- Method -->
+          <h2 class="title is-4" style="font-weight: 700;">Method</h2>
+          <div class="content has-text-justified">
+            <p>
+              AquaMamba adopts a U-shaped encoder-decoder residual learning framework that predicts the physical
+              degradation residual $\mathcal{F}(I_{in})$ rather than the full target distribution, yielding the
+              enhanced output via $I_{out} = I_{in} - \mathcal{F}(I_{in})$. Each encoder stage pairs a
+              <strong>Learnable Edge-Conditioned State Space (LECSS)</strong> block with a
+              <strong>Dynamic Feature Modulation (DFM)</strong> block. LECSS injects multi-scale Laplacian edge priors
+              into the SSM discretization step $\Delta' = \text{Softplus}(\text{Linear}(x_t) \oplus \phi)$, acting as
+              an anisotropic forget gate ($\bar{A} \to 0$) at sharp object boundaries to prevent feature smearing.
+              DFM employs a lightweight hyper-network conditioned on Laplacian pyramid and Underwater Dark Channel
+              Prior (UDCP) cues to modulate features with scene-specific scale and shift parameters. Across the skip
+              connections, <strong>Latent Residual Estimation Blocks (LREB)</strong> explicitly estimate latent
+              background light $b_f$ and transmission $t_f$ to compute the physics-guided degradation residual
+              $\delta_l = (b_f - f_e) \odot \frac{1 - t_f}{t_f}$, which is integrated in the decoder via
+              <strong>Feature Fusion Blocks (FFB)</strong>.
+            </p>
+          </div>
+          <div class="content has-text-centered">
+            <img id="architecture-img" src="./static/images/architecture.png" alt="Overview of the AquaMamba architecture">
+          </div>
+
+          <br>
+
+          <!-- Qualitative Comparison -->
+          <h2 class="title is-4" style="font-weight: 700;">Qualitative Comparison</h2>
+          <div class="content has-text-justified">
+            <p>
+              We compare AquaMamba against eight recent state-of-the-art underwater image enhancement methods
+              (NU2Net, Semi-UIR, WaterMamba, SS-UIE, PhaseFormer, PG-Mamba, D2Mamba, and WWE-UIE) as well as Ground
+              Truth on representative scenes from the UIEB benchmark. Select any competing method from the dropdown on
+              the right card and click a scene thumbnail below to inspect color fidelity, haze removal, and edge
+              sharpness side by side.
+            </p>
+          </div>
+
+          <div class="model-container" id="model-compare-wrapper">
+            <!-- Left: Degraded Input -->
+            <div class="model-wrapper-comparison">
+              <div class="model-label">Degraded Input</div>
+              <img id="compInputImg" src="./static/images/comparisons/input/133_img_.png" alt="Degraded input">
+            </div>
+
+            <!-- Middle: AquaMamba (Ours) -->
+            <div class="model-wrapper-comparison">
+              <div class="model-label">AquaMamba (Ours)</div>
+              <img id="compOursImg" src="./static/images/comparisons/Aqua_Mamba/133_img_.png" alt="AquaMamba output">
+            </div>
+
+            <!-- Right: Selectable Baseline / Ground Truth -->
+            <div class="model-wrapper-comparison">
+              <select id="comparisonBaselineSelection" class="dropdown model-label" aria-label="Select comparison method">
+                <option value="output" selected>Ground Truth</option>
+                <option value="D2Mamba">D2Mamba</option>
+                <option value="PGM">PG-Mamba</option>
+                <option value="WWE_UIE">WWE-UIE</option>
+                <option value="Water_Mamba">WaterMamba</option>
+                <option value="Phase_Former">PhaseFormer</option>
+                <option value="SS_UIE">SS-UIE</option>
+                <option value="Semi">Semi-UIR</option>
+                <option value="NU2Net">NU2Net</option>
+              </select>
+              <img id="compBaselineImg" src="./static/images/comparisons/output/133_img_.png" alt="Comparison output">
+            </div>
+          </div>
+
+          <div class="thumbnail-container" id="thumbnail-comparison">
+            <img class="thumbnail-item thumbnail-selected" data-scene="133_img_.png"
+                 src="./static/images/comparisons/Aqua_Mamba/133_img_.png" alt="Comparison scene 1">
+            <img class="thumbnail-item" data-scene="560_img_.png"
+                 src="./static/images/comparisons/Aqua_Mamba/560_img_.png" alt="Comparison scene 2">
+            <img class="thumbnail-item" data-scene="573_img_.png"
+                 src="./static/images/comparisons/Aqua_Mamba/573_img_.png" alt="Comparison scene 3">
+            <img class="thumbnail-item" data-scene="10945.png"
+                 src="./static/images/comparisons/Aqua_Mamba/10945.png" alt="Comparison scene 4">
+          </div>
+
+          <br>
+
+          <!-- Quantitative Results -->
+          <h2 class="title is-4" style="font-weight: 700;">Quantitative Results</h2>
+          <div class="content has-text-justified">
+            <p>
+              Across four benchmark datasets (UFO-120, LSUI, UIEB, and the non-reference C60 set), AquaMamba achieves
+              state-of-the-art restoration fidelity while maintaining the lowest computational complexity among
+              Mamba-based architectures at <strong>6.231 GFLOPs</strong> and <strong>32.95 ms</strong> inference
+              latency. On UFO-120 and LSUI, AquaMamba improves PSNR by <strong>+1.85 dB</strong> and
+              <strong>+2.77 dB</strong> respectively over the strongest competing baselines.
+            </p>
+          </div>
+
+          <div class="results-table-wrapper">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Model</th>
+                  <th rowspan="2">Venue</th>
+                  <th colspan="4" class="group-sep">UFO-120</th>
+                  <th colspan="4" class="group-sep">LSUI</th>
+                  <th colspan="4" class="group-sep">UIEB</th>
+                  <th colspan="2" class="group-sep">C60</th>
+                  <th rowspan="2" class="group-sep">Runtime<br>(ms)&darr;</th>
+                  <th rowspan="2">Params<br>(M)&darr;</th>
+                  <th rowspan="2">FLOPs<br>(G)&darr;</th>
+                </tr>
+                <tr>
+                  <th class="group-sep">SSIM&uarr;</th>
+                  <th>PSNR&uarr;</th>
+                  <th>LPIPS&darr;</th>
+                  <th>FSIM&uarr;</th>
+                  <th class="group-sep">SSIM&uarr;</th>
+                  <th>PSNR&uarr;</th>
+                  <th>LPIPS&darr;</th>
+                  <th>FSIM&uarr;</th>
+                  <th class="group-sep">SSIM&uarr;</th>
+                  <th>PSNR&uarr;</th>
+                  <th>LPIPS&darr;</th>
+                  <th>FSIM&uarr;</th>
+                  <th class="group-sep">NIQE&darr;</th>
+                  <th>BRISQUE&darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NU2Net</td>
+                  <td>AAAI'23</td>
+                  <td class="group-sep">0.674</td>
+                  <td>16.272</td>
+                  <td>0.285</td>
+                  <td>0.842</td>
+                  <td class="group-sep">0.889</td>
+                  <td>25.328</td>
+                  <td>0.108</td>
+                  <td>0.951</td>
+                  <td class="group-sep second-cell">0.907</td>
+                  <td>22.633</td>
+                  <td>0.100</td>
+                  <td>0.949</td>
+                  <td class="group-sep">5.920</td>
+                  <td>23.804</td>
+                  <td class="group-sep best-cell">6.350</td>
+                  <td>3.15</td>
+                  <td>10.456</td>
+                </tr>
+                <tr>
+                  <td>Semi-UIR</td>
+                  <td>CVPR'23</td>
+                  <td class="group-sep">0.802</td>
+                  <td>23.15</td>
+                  <td>0.158</td>
+                  <td>0.921</td>
+                  <td class="group-sep">0.883</td>
+                  <td>24.87</td>
+                  <td>0.118</td>
+                  <td>0.946</td>
+                  <td class="group-sep">0.821</td>
+                  <td>16.336</td>
+                  <td>0.157</td>
+                  <td>0.932</td>
+                  <td class="group-sep">6.659</td>
+                  <td>29.812</td>
+                  <td class="group-sep">49.3</td>
+                  <td>1.675</td>
+                  <td>39.909</td>
+                </tr>
+                <tr>
+                  <td>WaterMamba</td>
+                  <td>arXiv'24</td>
+                  <td class="group-sep">0.808</td>
+                  <td>23.484</td>
+                  <td class="best-cell">0.148</td>
+                  <td>0.922</td>
+                  <td class="group-sep">0.877</td>
+                  <td>23.463</td>
+                  <td>0.134</td>
+                  <td>0.937</td>
+                  <td class="group-sep">0.880</td>
+                  <td>19.439</td>
+                  <td>0.093</td>
+                  <td>0.932</td>
+                  <td class="group-sep">6.177</td>
+                  <td class="best-cell">19.112</td>
+                  <td class="group-sep">73.04</td>
+                  <td>4.22</td>
+                  <td>9.293</td>
+                </tr>
+                <tr>
+                  <td>SS-UIE</td>
+                  <td>AAAI'25</td>
+                  <td class="group-sep">0.716</td>
+                  <td>19.682</td>
+                  <td>0.209</td>
+                  <td>0.861</td>
+                  <td class="group-sep">0.816</td>
+                  <td>19.093</td>
+                  <td>0.270</td>
+                  <td>0.892</td>
+                  <td class="group-sep">0.790</td>
+                  <td>17.635</td>
+                  <td>0.258</td>
+                  <td>0.864</td>
+                  <td class="group-sep">6.833</td>
+                  <td>29.838</td>
+                  <td class="group-sep">71.39</td>
+                  <td>20.63</td>
+                  <td>15.145</td>
+                </tr>
+                <tr>
+                  <td>PhaseFormer</td>
+                  <td>WACV'25</td>
+                  <td class="group-sep">0.763</td>
+                  <td>22.917</td>
+                  <td>0.179</td>
+                  <td>0.918</td>
+                  <td class="group-sep">0.902</td>
+                  <td>25.726</td>
+                  <td class="second-cell">0.102</td>
+                  <td>0.956</td>
+                  <td class="group-sep">0.888</td>
+                  <td>21.743</td>
+                  <td>0.121</td>
+                  <td>0.938</td>
+                  <td class="group-sep">6.629</td>
+                  <td class="second-cell">19.904</td>
+                  <td class="group-sep">87.95</td>
+                  <td>1.78</td>
+                  <td>14.120</td>
+                </tr>
+                <tr>
+                  <td>D2Mamba</td>
+                  <td>WACV'26</td>
+                  <td class="group-sep">0.830</td>
+                  <td>24.150</td>
+                  <td>0.181</td>
+                  <td>0.928</td>
+                  <td class="group-sep">0.902</td>
+                  <td class="second-cell">25.839</td>
+                  <td>0.112</td>
+                  <td>0.943</td>
+                  <td class="group-sep">0.904</td>
+                  <td class="second-cell">22.958</td>
+                  <td>0.089</td>
+                  <td class="second-cell">0.955</td>
+                  <td class="group-sep">6.651</td>
+                  <td>25.170</td>
+                  <td class="group-sep">80.01</td>
+                  <td class="second-cell">0.794</td>
+                  <td>7.83</td>
+                </tr>
+                <tr>
+                  <td>PG-Mamba</td>
+                  <td>AAAI'26</td>
+                  <td class="group-sep second-cell">0.836</td>
+                  <td class="second-cell">25.372</td>
+                  <td>0.171</td>
+                  <td class="best-cell">0.941</td>
+                  <td class="group-sep">0.873</td>
+                  <td>22.358</td>
+                  <td class="best-cell">0.095</td>
+                  <td class="second-cell">0.960</td>
+                  <td class="group-sep">0.875</td>
+                  <td>19.102</td>
+                  <td>0.129</td>
+                  <td>0.931</td>
+                  <td class="group-sep">6.199</td>
+                  <td>21.741</td>
+                  <td class="group-sep">89.35</td>
+                  <td>4.61</td>
+                  <td>14.852</td>
+                </tr>
+                <tr>
+                  <td>WWE-UIE</td>
+                  <td>WACV'26</td>
+                  <td class="group-sep">0.786</td>
+                  <td>22.557</td>
+                  <td>0.174</td>
+                  <td>0.911</td>
+                  <td class="group-sep second-cell">0.919</td>
+                  <td>24.320</td>
+                  <td>0.132</td>
+                  <td>0.943</td>
+                  <td class="group-sep">0.898</td>
+                  <td>20.587</td>
+                  <td class="best-cell">0.083</td>
+                  <td>0.946</td>
+                  <td class="group-sep second-cell">5.877</td>
+                  <td>20.550</td>
+                  <td class="group-sep second-cell">15.55</td>
+                  <td class="best-cell">0.734</td>
+                  <td class="second-cell">6.373</td>
+                </tr>
+                <tr>
+                  <td><strong>AquaMamba (Ours)</strong></td>
+                  <td>&mdash;</td>
+                  <td class="group-sep best-cell">0.860</td>
+                  <td class="best-cell">27.226</td>
+                  <td class="second-cell">0.153</td>
+                  <td class="second-cell">0.931</td>
+                  <td class="group-sep best-cell">0.932</td>
+                  <td class="best-cell">28.617</td>
+                  <td>0.106</td>
+                  <td class="best-cell">0.969</td>
+                  <td class="group-sep best-cell">0.915</td>
+                  <td class="best-cell">23.300</td>
+                  <td class="second-cell">0.085</td>
+                  <td class="best-cell">0.957</td>
+                  <td class="group-sep best-cell">5.704</td>
+                  <td>20.274</td>
+                  <td class="group-sep">32.95</td>
+                  <td>4.85</td>
+                  <td class="best-cell">6.231</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-legend">
+            Quantitative results on four benchmark datasets.
+            <span class="legend-swatch" style="background-color: #f1bfbf;"></span><strong>Best</strong> and
+            <span class="legend-swatch" style="background-color: #f2d8b3;"></span><strong>Second Best</strong>
+            results are highlighted.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title is-4" style="font-weight: 700; margin-bottom: 0;">BibTeX</h2>
+        <button id="copyBibtexBtn" class="button is-small is-rounded is-dark copy-bibtex-btn" type="button">
+          <span class="icon"><i class="fas fa-copy"></i></span>
+          <span>Copy</span>
+        </button>
+      </div>
+      <pre><code id="bibtexCode">@misc{rai2026aquamambaphysicsguidedresiduallearning,
+      title={AquaMamba: Physics-Guided Residual Learning for Underwater Image Enhancement}, 
+      author={Shivarth Rai and Tejeswar Pokuri},
+      year={2026},
+      eprint={2612.26991},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.26991}, 
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This website is adapted from <a href="https://vgg-t.github.io/" target="_blank" rel="noopener noreferrer">VGG-T</a>
+              and <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies</a>,
+              licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./static/js/index.js"></script>
+</body>
+</html>
